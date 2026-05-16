@@ -46,8 +46,10 @@ Join us for in-depth exploration of Scripture through ongoing study series.
 ### Forms & Applications
 - Membership information forms
 - Ministry volunteer applications
-- Facility use requests
+- [Facility Use Request](facility-use-request.md) &mdash; submit a request to use the church facility
 - Event planning resources
+
+[Submit a Facility Use Request](facility-use-request.md){ .md-button .md-button--primary }
 
 ## Educational Resources
 
