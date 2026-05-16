@@ -834,3 +834,41 @@ body {
     color: black !important;
   }
 }
+
+/* =================================================================
+   Embedded form (Google Forms iframe)
+   ================================================================= */
+
+/* Fixed-height iframe must grow as the viewport narrows, because Google
+   Forms wraps onto more lines on smaller screens. Cross-origin iframes
+   can't be auto-sized, so we scale via media queries instead. */
+.form-embed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  height: 2400px;
+}
+
+/* Tablet */
+@media screen and (max-width: 76.1875em) {
+  .form-embed {
+    height: 3000px;
+  }
+}
+
+/* Phone */
+@media screen and (max-width: 44.9375em) {
+  .form-embed {
+    height: 3600px;
+  }
+}
+
+/* Prominent "open in new tab" link, useful for mobile users who prefer
+   the native Google Forms experience over the embedded iframe. */
+.form-embed-fallback {
+  margin: 1rem 0 2rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--md-default-fg-color--light);
+}

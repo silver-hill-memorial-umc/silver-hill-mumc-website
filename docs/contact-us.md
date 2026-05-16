@@ -43,6 +43,12 @@ Whether you're interested in:
 
 We're here to help! Don't hesitate to reach out by phone, email, or stop by during service times.
 
+## Reserve our facility
+
+Looking to host an event, meeting, wedding, or reception at Silver Hill?
+
+[Submit a Facility Use Request](resources/facility-use-request.md){ .md-button .md-button--primary }
+
 ## Prayer Requests
 
 Have a prayer request? We'd be honored to pray with you and for you. Contact us through any of the methods above, and our pastoral team and prayer ministry will lift you up in prayer.

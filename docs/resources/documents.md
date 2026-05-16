@@ -37,7 +37,7 @@ Access important church documents, forms, and resources for members and visitors
 - Leadership position applications
 
 ### Facility Use
-- Facility use request forms
+- [Facility Use Request Form](facility-use-request.md) &mdash; submit your request online
 - Wedding and funeral guidelines
 - Event planning resources
 - Kitchen use policies
