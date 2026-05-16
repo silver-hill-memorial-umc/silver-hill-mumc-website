@@ -1,4 +1,9 @@
-name: Deploy to AWS S3
+name: Build & Deploy
+
+# Builds the site on every PR to main (as a sanity check), and additionally
+# deploys to S3 + invalidates CloudFront only on direct pushes to main. The
+# deploy steps below are gated by `if:` so they NEVER run from a pull request,
+# even though the workflow itself is triggered by pull_request events.
 
 on:
   push:
@@ -10,16 +15,16 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     environment: production-website
-    
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      
+
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
         python-version: '3.11'
-        
+
     - name: Cache Python dependencies
       uses: actions/cache@v3
       with:
@@ -27,30 +32,30 @@ jobs:
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
         restore-keys: |
           ${{ runner.os }}-pip-
-          
+
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-        
-    - name: Build MkDocs site
+
+    - name: Build site (runs on every push and PR)
       run: |
         mkdocs build --clean --strict
-        
-    - name: Configure AWS credentials
+
+    - name: Deploy — Configure AWS credentials (main pushes only)
       if: github.ref == 'refs/heads/main' && github.event_name == 'push'
       uses: aws-actions/configure-aws-credentials@v4
       with:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: ${{ secrets.AWS_REGION }}
-        
-    - name: Deploy to S3
+
+    - name: Deploy — Sync site to S3 (main pushes only)
       if: github.ref == 'refs/heads/main' && github.event_name == 'push'
       run: |
         aws s3 sync site/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --cache-control "max-age=86400"
-        
-    - name: Invalidate CloudFront distribution (optional)
+
+    - name: Deploy — Invalidate CloudFront cache (main pushes only)
       if: github.ref == 'refs/heads/main' && github.event_name == 'push'
       env:
         CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
